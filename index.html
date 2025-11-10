@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <title>Librería Los Pibes - Libros y Materiales de Arte</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"
+    />
+    <style id="app-style">
+      :root {
+        --color-cream: #f5f0e6;
+        --color-beige: #e8dfca;
+        --color-light-brown: #d2b48c;
+        --color-electric-blue: #0077cc;
+        --color-emerald-green: #2ecc71;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--color-cream);
+        color: #333;
+      }
+
+      .navbar {
+        background-color: white;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        color: var(--color-light-brown) !important;
+      }
+
+      .nav-link {
+        color: #555;
+        font-weight: 500;
+      }
+
+      .dropdown-menu {
+        border: none;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        border-radius: 0.5rem;
+      }
+
+      .hero-slider {
+        height: 450px;
+      }
+
+      .swiper-slide {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .hero-content {
+        position: absolute;
+        left: 0;
+        padding: 2rem;
+        color: white;
+        width: 50%;
+        z-index: 10;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+      }
+
+      .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.7) 0%,
+          rgba(0, 0, 0, 0.4) 50%,
+          rgba(0, 0, 0, 0) 100%
+        );
+      }
+
+      .hero-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .section-title {
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        position: relative;
+        display: inline-block;
+      }
+
+      .section-title:after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -5px;
+        width: 80px;
+        height: 3px;
+      }
+
+      .section-books .section-title:after {
+        background-color: var(--color-light-brown);
+      }
+
+      .section-art .section-title:after {
+        background-color: var(--color-electric-blue);
+      }
+
+      .product-card {
+        background-color: white;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s;
+        height: 100%;
+      }
+
+      .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .product-image {
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .product-title {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        font-size: 1rem;
+        line-height: 1.4;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+
+      .product-price {
+        font-weight: 700;
+        color: var(--color-light-brown);
+      }
+
+      .section-art .product-price {
+        color: var(--color-electric-blue);
+      }
+
+      .btn-primary {
+        background-color: var(--color-light-brown);
+        border-color: var(--color-light-brown);
+      }
+
+      .btn-primary:hover {
+        background-color: #c0a378;
+        border-color: #c0a378;
+      }
+
+      .section-art .btn-primary {
+        background-color: var(--color-electric-blue);
+        border-color: var(--color-electric-blue);
+      }
+
+      .section-art .btn-primary:hover {
+        background-color: #0066b3;
+        border-color: #0066b3;
+      }
+
+      .search-form {
+        width: 100%;
+        max-width: 300px;
+      }
+
+      .footer {
+        background-color: #333;
+        color: var(--color-cream);
+        padding: 3rem 0;
+        margin-top: 4rem;
+      }
+
+      .footer h5 {
+        color: white;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+      }
+
+      .footer-link {
+        color: var(--color-beige);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-link:hover {
+        color: white;
+      }
+
+      .social-icon {
+        font-size: 1.5rem;
+        margin-right: 1rem;
+        color: var(--color-beige);
+        transition: color 0.3s;
+      }
+
+      .social-icon:hover {
+        color: white;
+      }
+
+      .payment-icon {
+        font-size: 2rem;
+        margin-right: 1rem;
+        color: var(--color-beige);
+      }
+
+      .category-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        z-index: 1;
+      }
+
+      .category-book {
+        background-color: var(--color-light-brown);
+        color: white;
+      }
+
+      .category-art {
+        background-color: var(--color-electric-blue);
+        color: white;
+      }
+
+      .swiper-button-next,
+      .swiper-button-prev {
+        color: white !important;
+        background-color: rgba(0, 0, 0, 0.3);
+        width: 40px !important;
+        height: 40px !important;
+        border-radius: 50%;
+      }
+
+      .swiper-button-next:after,
+      .swiper-button-prev:after {
+        font-size: 1.2rem !important;
+      }
+
+      .swiper-pagination-bullet-active {
+        background-color: var(--color-light-brown) !important;
+      }
+
+      .section-art .swiper-pagination-bullet-active {
+        background-color: var(--color-electric-blue) !important;
+      }
+
+      .product-slider .swiper-slide {
+        height: auto;
+      }
+
+      @media (max-width: 767px) {
+        .hero-slider {
+          height: 350px;
+        }
+
+        .hero-content {
+          width: 80%;
+        }
+
+        .product-card {
+          margin-bottom: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="javascript:void(0)">
+          <i class="fas fa-book-open me-2"></i>Librería Los Pibes
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                aria-current="page"
+                href="javascript:void(0)"
+                >Inicio</a
+              >
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="javascript:void(0)"
+                id="booksDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Libros
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="booksDropdown">
+                <li>
+                  <a class="dropdown-item" href="javascript:void(0)">Ficción</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="javascript:void(0)"
+                    >No Ficción</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="javascript:void(0)"
+                    >Infantil</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="javascript:void(0)"
+                    >Autoayuda</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="javascript:void(0)"
+                    >Académicos</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="javascript:void(0)"
+                id="artDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Artística
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="artDropdown">
+                <li>
+                  <a class="dropdown-item" href="javascript:void(0)">Pintura</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="javascript:void(0)">Dibujo</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="javascript:void(0)"
+                    >Papelería</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="javascript:void(0)"
+                    >Manualidades</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="javascript:void(0)"
+                    >Accesorios</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="javascript:void(0)">Ofertas</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="javascript:void(0)">Contacto</a>
+            </li>
+          </ul>
+          <form class="d-flex search-form">
+            <div class="input-group">
+              <input
+                class="form-control"
+                type="search"
+                placeholder="Buscar productos..."
+                aria-label="Search"
+              />
+              <button class="btn btn-outline-secondary" type="submit">
+                <i class="fas fa-search"></i>
+              </button>
+            </div>
+          </form>
+          <div class="ms-3 d-flex align-items-center">
+            <a href="javascript:void(0)" class="text-dark me-3">
+              <i class="fas fa-user"></i>
+            </a>
+            <a href="javascript:void(0)" class="text-dark position-relative">
+              <i class="fas fa-shopping-cart"></i>
+              <span
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+              >
+                0
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Carousel -->
+    <div class="container my-4">
+      <div class="swiper hero-slider">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="hero-overlay"></div>
+            <img
+              src="https://cdn.pixabay.com/photo/2016/03/26/22/21/books-1281581_1280.jpg"
+              class="hero-image"
+              alt="Ofertas en Libros"
+            />
+            <div class="hero-content">
+              <h1>Novedades Literarias</h1>
+              <p class="lead">
+                Descubre los últimos lanzamientos con 15% de descuento
+              </p>
+              <a href="javascript:void(0)" class="btn btn-primary"
+                >Ver Colección</a
+              >
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="hero-overlay"></div>
+            <img
+              src="https://cdn.pixabay.com/photo/2015/11/19/21/10/glasses-1052010_1280.jpg"
+              class="hero-image"
+              alt="Materiales de Arte"
+            />
+            <div class="hero-content">
+              <h1>Artística Premium</h1>
+              <p class="lead">
+                Las mejores marcas para tus proyectos creativos
+              </p>
+              <a
+                href="javascript:void(0)"
+                class="btn btn-primary"
+                style="
+                  background-color: var(--color-electric-blue);
+                  border-color: var(--color-electric-blue);
+                "
+                >Explorar</a
+              >
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="hero-overlay"></div>
+            <img
+              src="https://cdn.pixabay.com/photo/2015/09/05/07/28/writing-923882_1280.jpg"
+              class="hero-image"
+              alt="Productos infantiles"
+            />
+            <div class="hero-content">
+              <h1>Para los más pequeños</h1>
+              <p class="lead">
+                Libros y materiales para despertar la creatividad
+              </p>
+              <a
+                href="javascript:void(0)"
+                class="btn btn-primary"
+                style="
+                  background-color: var(--color-emerald-green);
+                  border-color: var(--color-emerald-green);
+                "
+                >Descubrir</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      </div>
+    </div>
+
+    <!-- Novedades Section -->
+    <section class="container my-5">
+      <h2 class="section-title">Novedades</h2>
+      <div class="row g-4">
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="product-card">
+            <div class="position-relative">
+              <span class="category-badge category-book">Libro</span>
+              <img
+                src="https://cdn.pixabay.com/photo/2015/11/19/21/10/glasses-1052010_1280.jpg"
+                class="img-fluid product-image w-100"
+                alt="Libro de Ficción"
+              />
+            </div>
+            <div class="p-3">
+              <h5 class="product-title">El Silencio de las Palabras</h5>
+              <div class="d-flex justify-content-between align-items-center">
+                <p class="product-price mb-0">$4.500</p>
+                <button class="btn btn-sm btn-primary">
+                  <i class="fas fa-shopping-cart me-1"></i> Agregar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="product-card">
+            <div class="position-relative">
+              <span class="category-badge category-art">Arte</span>
+              <img
+                src="https://cdn.pixabay.com/photo/2015/11/19/21/10/glasses-1052010_1280.jpg"
+                class="img-fluid product-image w-100"
+                alt="Set de Pinceles"
+              />
+            </div>
+            <div class="p-3">
+              <h5 class="product-title">
+                Set Pinceles Profesionales - 24 unidades
+              </h5>
+              <div class="d-flex justify-content-between align-items-center">
+                <p class="product-price mb-0">$6.200</p>
+                <button
+                  class="btn btn-sm btn-primary"
+                  style="
+                    background-color: var(--color-electric-blue);
+                    border-color: var(--color-electric-blue);
+                  "
+                >
+                  <i class="fas fa-shopping-cart me-1"></i> Agregar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="product-card">
+            <div class="position-relative">
+              <span class="category-badge category-book">Libro</span>
+              <img
+                src="https://cdn.pixabay.com/photo/2015/11/19/21/10/glasses-1052010_1280.jpg"
+                class="img-fluid product-image w-100"
+                alt="Libro de Historia"
+              />
+            </div>
+            <div class="p-3">
+              <h5 class="product-title">Historia Argentina Contemporánea</h5>
+              <div class="d-flex justify-content-between align-items-center">
+                <p class="product-price mb-0">$5.800</p>
+                <button class="btn btn-sm btn-primary">
+                  <i class="fas fa-shopping-cart me-1"></i> Agregar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="product-card">
+            <div class="position-relative">
+              <span class="category-badge category-art">Arte</span>
+              <img
+                src="https://cdn.pixabay.com/photo/2015/11/19/21/10/glasses-1052010_1280.jpg"
+                class="img-fluid product-image w-100"
+                alt="Acuarelas"
+              />
+            </div>
+            <div class="p-3">
+              <h5 class="product-title">Set Acuarelas Premium - 36 colores</h5>
+              <div class="d-flex justify-content-between align-items-center">
+                <p class="product-price mb-0">$8.900</p>
+                <button
+                  class="btn btn-sm btn-primary"
+                  style="
+                    background-color: var(--color-electric-blue);
+                    border-color: var(--color-electric-blue);
+                  "
+                >
+                  <i class="fas fa-shopping-cart me-1"></i> Agregar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Libros Recomendados Section -->
+    <section class="container my-5 section-books">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="section-title mb-0">Libros Recomendados</h2>
+        <a href="javascript:void(0)" class="btn btn-outline-secondary btn-sm"
+          >Ver todos</a
+        >
+      </div>
+
+      <div class="swiper product-slider">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="product-card">
+              <div class="position-relative">
+                <span class="category-badge category-book">Ficción</span>
+                <img
+                  src="https://cdn.pixabay.com/photo/2018/07/01/20/01/book-3510326_1280.jpg"
+                  class="img-fluid product-image w-100"
+                  alt="Novela Ficción"
+                />
+              </div>
+              <div class="p-3">
+                <h5 class="product-title">Crónicas del Amanecer</h5>
+                <p class="text-muted small mb-2">Isabel Allende</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <p class="product-price mb-0">$3.900</p>
+                  <button class="btn btn-sm btn-primary">
+                    <i class="fas fa-shopping-cart me-1"></i> Agregar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="product-card">
+              <div class="position-relative">
+                <span class="category-badge category-book">No Ficción</span>
+                <img
+                  src="https://cdn.pixabay.com/photo/2015/09/05/07/28/writing-923882_1280.jpg"
+                  class="img-fluid product-image w-100"
+                  alt="Libro Autoayuda"
+                />
+              </div>
+              <div class="p-3">
+                <h5 class="product-title">El Arte de Vivir en Paz</h5>
+                <p class="text-muted small mb-2">Julio Cortázar</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <p class="product-price mb-0">$4.200</p>
+                  <button class="btn btn-sm btn-primary">
+                    <i class="fas fa-shopping-cart me-1"></i> Agregar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="product-card">
+              <div class="position-relative">
+                <span class="category-badge category-book">Infantil</span>
+                <img
+                  src="https://cdn.pixabay.com/photo/2016/09/10/17/18/book-1659717_1280.jpg"
+                  class="img-fluid product-image w-100"
+                  alt="Libro Infantil"
+                />
+              </div>
+              <div class="p-3">
+                <h5 class="product-title">El Pequeño Explorador</h5>
+                <p class="text-muted small mb-2">María Sánchez</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <p class="product-price mb-0">$2.800</p>
+                  <button class="btn btn-sm btn-primary">
+                    <i class="fas fa-shopping-cart me-1"></i> Agregar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="product-card">
+              <div class="position-relative">
+                <span class="category-badge category-book">Académico</span>
+                <img
+                  src="https://cdn.pixabay.com/photo/2015/11/19/21/11/book-1052014_1280.jpg"
+                  class="img-fluid product-image w-100"
+                  alt="Libro Académico"
+                />
+              </div>
+              <div class="p-3">
+                <h5 class="product-title">Introducción a la Economía</h5>
+                <p class="text-muted small mb-2">Carlos Rodriguez</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <p class="product-price mb-0">$6.500</p>
+                  <button class="btn btn-sm btn-primary">
+                    <i class="fas fa-shopping-cart me-1"></i> Agregar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="product-card">
+              <div class="position-relative">
+                <span class="category-badge category-book">Poesía</span>
+                <img
+                  src="https://cdn.pixabay.com/photo/2015/11/19/21/10/glasses-1052010_1280.jpg"
+                  class="img-fluid product-image w-100"
+                  alt="Libro de Poesía"
+                />
+              </div>
+              <div class="p-3">
+                <h5 class="product-title">Versos al Atardecer</h5>
+                <p class="text-muted small mb-2">Pablo Neruda</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <p class="product-price mb-0">$3.200</p>
+                  <button class="btn btn-sm btn-primary">
+                    <i class="fas fa-shopping-cart me-1"></i> Agregar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      </div>
+    </section>
+
+    <!-- Materiales de Arte Section -->
+    <section class="container my-5 section-art">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="section-title mb-0">Materiales de Arte Más Vendidos</h2>
+        <a href="javascript:void(0)" class="btn btn-outline-secondary btn-sm"
+          >Ver todos</a
+        >
+      </div>
+
+      <div class="swiper product-slider">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="product-card">
+              <div class="position-relative">
+                <span class="category-badge category-art">Pintura</span>
+                <img
+                  src="https://cdn.pixabay.com/photo/2015/11/19/21/10/glasses-1052010_1280.jpg"
+                  class="img-fluid product-image w-100"
+                  alt="Óleos"
+                />
+              </div>
+              <div class="p-3">
+                <h5 class="product-title">Set Óleos Profesionales</h5>
+                <p class="text-muted small mb-2">Van Gogh</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <p class="product-price mb-0">$12.500</p>
+                  <button
+                    class="btn btn-sm btn-primary"
+                    style="
+                      background-color: var(--color-electric-blue);
+                      border-color: var(--color-electric-blue);
+                    "
+                  >
+                    <i class="fas fa-shopping-cart me-1"></i> Agregar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="product-card">
+              <div class="position-relative">
+                <span class="category-badge category-art">Dibujo</span>
+                <img
+                  src="https://cdn.pixabay.com/photo/2015/11/19/21/10/glasses-1052010_1280.jpg"
+                  class="img-fluid product-image w-100"
+                  alt="Lápices"
+                />
+              </div>
+              <div class="p-3">
+                <h5 class="product-title">Lápices de Colores - 48 unidades</h5>
+                <p class="text-muted small mb-2">Faber-Castell</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <p class="product-price mb-0">$7.800</p>
+                  <button
+                    class="btn btn-sm btn-primary"
+                    style="
+                      background-color: var(--color-electric-blue);
+                      border-color: var(--color-electric-blue);
+                    "
+                  >
+                    <i class="fas fa-shopping-cart me-1"></i> Agregar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="product-card">
+              <div class="position-relative">
+                <span class="category-badge category-art">Papelería</span>
+                <img
+                  src="https://cdn.pixabay.com/photo/2015/11/19/21/10/glasses-1052010_1280.jpg"
+                  class="img-fluid product-image w-100"
+                  alt="Cuaderno"
+                />
+              </div>
+              <div class="p-3">
+                <h5 class="product-title">Sketchbook Profesional A4</h5>
+                <p class="text-muted small mb-2">Canson</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <p class="product-price mb-0">$4.900</p>
+                  <button
+                    class="btn btn-sm btn-primary"
+                    style="
+                      background-color: var(--color-electric-blue);
+                      border-color: var(--color-electric-blue);
+                    "
+                  >
+                    <i class="fas fa-shopping-cart me-1"></i> Agregar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="product-card">
+              <div class="position-relative">
+                <span class="category-badge category-art">Manualidades</span>
+                <img
+                  src="https://cdn.pixabay.com/photo/2015/11/19/21/10/glasses-1052010_1280.jpg"
+                  class="img-fluid product-image w-100"
+                  alt="Kit Manualidades"
+                />
+              </div>
+              <div class="p-3">
+                <h5 class="product-title">Kit Creativo Multiuso</h5>
+                <p class="text-muted small mb-2">Artística Premium</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <p class="product-price mb-0">$9.300</p>
+                  <button
+                    class="btn btn-sm btn-primary"
+                    style="
+                      background-color: var(--color-electric-blue);
+                      border-color: var(--color-electric-blue);
+                    "
+                  >
+                    <i class="fas fa-shopping-cart me-1"></i> Agregar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="product-card">
+              <div class="position-relative">
+                <span class="category-badge category-art">Accesorios</span>
+                <img
+                  src="https://cdn.pixabay.com/photo/2015/11/19/21/10/glasses-1052010_1280.jpg"
+                  class="img-fluid product-image w-100"
+                  alt="Organizador"
+                />
+              </div>
+              <div class="p-3">
+                <h5 class="product-title">Organizador de Escritorio Bambú</h5>
+                <p class="text-muted small mb-2">Eco Design</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <p class="product-price mb-0">$5.600</p>
+                  <button
+                    class="btn btn-sm btn-primary"
+                    style="
+                      background-color: var(--color-electric-blue);
+                      border-color: var(--color-electric-blue);
+                    "
+                  >
+                    <i class="fas fa-shopping-cart me-1"></i> Agregar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      </div>
+    </section>
+
+    <!-- Banner Promocional -->
+    <section class="container my-5">
+      <div class="card border-0 rounded-4 overflow-hidden">
+        <div class="row g-0">
+          <div
+            class="col-md-6 d-flex align-items-center"
+            style="background-color: var(--color-beige)"
+          >
+            <div class="p-4 p-md-5">
+              <h3 class="mb-3">¡Suscríbete a nuestro newsletter!</h3>
+              <p class="mb-4">
+                Recibe las últimas novedades, promociones exclusivas y contenido
+                especial directamente en tu correo.
+              </p>
+              <form class="row g-3">
+                <div class="col-12">
+                  <input
+                    type="email"
+                    class="form-control"
+                    placeholder="Tu correo electrónico"
+                  />
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-primary">
+                    Suscribirse
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <img
+              src="https://cdn.pixabay.com/photo/2015/01/20/13/13/ipad-605439_1280.jpg"
+              class="img-fluid h-100 object-fit-cover"
+              alt="Newsletter"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-md-4 mb-4 mb-md-0">
+            <h5>Librería Los Pibes</h5>
+            <p>
+              Tu librería de confianza con los mejores libros y materiales de
+              arte para inspirar la creatividad.
+            </p>
+            <div class="mt-3">
+              <a href="javascript:void(0)" class="social-icon"
+                ><i class="fab fa-facebook"></i
+              ></a>
+              <a href="javascript:void(0)" class="social-icon"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="javascript:void(0)" class="social-icon"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a href="javascript:void(0)" class="social-icon"
+                ><i class="fab fa-youtube"></i
+              ></a>
+            </div>
+          </div>
+          <div class="col-6 col-md-2 mb-4 mb-md-0">
+            <h5>Navegación</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a href="javascript:void(0)" class="footer-link">Inicio</a>
+              </li>
+              <li class="mb-2">
+                <a href="javascript:void(0)" class="footer-link">Libros</a>
+              </li>
+              <li class="mb-2">
+                <a href="javascript:void(0)" class="footer-link">Artística</a>
+              </li>
+              <li class="mb-2">
+                <a href="javascript:void(0)" class="footer-link">Ofertas</a>
+              </li>
+              <li class="mb-2">
+                <a href="javascript:void(0)" class="footer-link">Contacto</a>
+              </li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-3 mb-4 mb-md-0">
+            <h5>Contacto</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <i class="fas fa-map-marker-alt me-2"></i> Av. Corrientes 1234,
+                CABA
+              </li>
+              <li class="mb-2">
+                <i class="fas fa-phone me-2"></i> (011) 4567-8901
+              </li>
+              <li class="mb-2">
+                <i class="fas fa-envelope me-2"></i> info@lospibes.com.ar
+              </li>
+              <li class="mb-2">
+                <i class="fas fa-clock me-2"></i> Lun-Sáb: 9:00 - 20:00
+              </li>
+            </ul>
+          </div>
+          <div class="col-12 col-md-3">
+            <h5>Medios de Pago</h5>
+            <div>
+              <i class="fab fa-cc-visa payment-icon"></i>
+              <i class="fab fa-cc-mastercard payment-icon"></i>
+              <i class="fab fa-cc-amex payment-icon"></i>
+              <i class="fab fa-mercado-pago payment-icon"></i>
+            </div>
+          </div>
+        </div>
+        <hr class="mt-4 mb-4" style="border-color: var(--color-beige)" />
+        <div class="text-center">
+          <p class="mb-0">
+            &copy; 2025 Librería Los Pibes. Todos los derechos reservados.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script id="app-script">
+      // Initialize Hero Swiper
+      const heroSwiper = new Swiper(".hero-slider", {
+        loop: true,
+        autoplay: {
+          delay: 5000,
+          disableOnInteraction: false,
+        },
+        pagination: {
+          el: ".hero-slider .swiper-pagination",
+          clickable: true,
+        },
+        navigation: {
+          nextEl: ".hero-slider .swiper-button-next",
+          prevEl: ".hero-slider .swiper-button-prev",
+        },
+      });
+
+      // Initialize Product Sliders
+      const productSliders = document.querySelectorAll(".product-slider");
+      productSliders.forEach((slider) => {
+        new Swiper(slider, {
+          slidesPerView: 1,
+          spaceBetween: 20,
+          pagination: {
+            el: slider.querySelector(".swiper-pagination"),
+            clickable: true,
+          },
+          navigation: {
+            nextEl: slider.querySelector(".swiper-button-next"),
+            prevEl: slider.querySelector(".swiper-button-prev"),
+          },
+          breakpoints: {
+            640: {
+              slidesPerView: 2,
+              spaceBetween: 20,
+            },
+            768: {
+              slidesPerView: 3,
+              spaceBetween: 20,
+            },
+            1024: {
+              slidesPerView: 4,
+              spaceBetween: 20,
+            },
+          },
+        });
+      });
+
+      // Shopping cart functionality using localStorage
+      document.addEventListener("DOMContentLoaded", function () {
+        // Initialize cart from localStorage or create empty cart
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        updateCartBadge();
+
+        // Add event listeners to all "Agregar" buttons
+        document.querySelectorAll(".btn-primary").forEach((button) => {
+          if (button.innerHTML.includes("Agregar")) {
+            button.addEventListener("click", function (e) {
+              const card = this.closest(".product-card");
+              if (card) {
+                const title = card.querySelector(".product-title").textContent;
+                const price = card.querySelector(".product-price").textContent;
+                const img = card.querySelector("img").src;
+                const category = card.querySelector(".category-badge")
+                  ? card.querySelector(".category-badge").textContent
+                  : "";
+
+                // Add item to cart
+                cart.push({
+                  id: Date.now(), // Simple unique ID
+                  title,
+                  price,
+                  img,
+                  category,
+                  quantity: 1,
+                });
+
+                // Save cart to localStorage
+                localStorage.setItem("cart", JSON.stringify(cart));
+                updateCartBadge();
+
+                // Show feedback
+                showToast(`${title} agregado al carrito`);
+              }
+            });
+          }
+        });
+
+        function updateCartBadge() {
+          const badge = document.querySelector(".fa-shopping-cart + .badge");
+          if (badge) {
+            badge.textContent = cart.length;
+          }
+        }
+
+        function showToast(message) {
+          // Create toast element
+          const toastEl = document.createElement("div");
+          toastEl.className = "position-fixed bottom-0 end-0 p-3";
+          toastEl.style.zIndex = "11";
+          toastEl.innerHTML = `
+          <div class="toast show" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+              <strong class="me-auto">Librería Los Pibes</strong>
+              <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body">
+              ${message}
+            </div>
+          </div>
+        `;
+
+          document.body.appendChild(toastEl);
+
+          // Remove toast after 3 seconds
+          setTimeout(() => {
+            toastEl.remove();
+          }, 3000);
+        }
+      });
+    </script>
+  </body>
+</html>
